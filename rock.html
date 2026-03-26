@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            font-family: Arial, Helvetica, sans-serif;
+            font-weight: bold;
+            margin:0;
+            display:flex;
+            flex-direction:column;
+            align-items: center;
+        }
+        
+        h1{
+            font-size: 3.3rem;
+            color:hsl(0,0%,20%);
+        }
+        .con{
+            margin-bottom: 30px;
+
+        }
+        .con button{
+            font-size:7.5rem;
+            min-width: 160px;
+            margin:0 10px;
+            border-radius: 150px;
+            background-color: hsl(188,100%,50%);
+        }
+        .con button:hover{
+            background-color: hsl(200,100%,70%);
+        }
+        #playerdisplay, #computerdisplay{
+            font-size: 1.75rem;
+            margin: left px;
+            
+        }
+        #resultdisplay{
+            font-size: 3.3rem;
+        }
+        #score{
+            font-size: 1rem;
+        }
+        .redtext,#playerscoredisplay{
+            color: red;
+        }
+        .greentext,#computerscoredisplay{
+            color: greenyellow;
+        }
+    </style>
+</head>
+<body>
+    
+       <h1 id="h1e">Rock-Paper-Sessor</h1>
+       <div class="con">
+           <button onclick="playgame('rock')">👊</button>
+           <button onclick="playgame('paper')">🖐️</button>
+           <button onclick="playgame('scissor')">✌️</button>
+        </div>
+        <div id="playerdisplay">player:</div>
+        <div id="computerdisplay">Computer</div>
+        <div id="resultdisplay"></div>
+        <div id="score">
+            playerscore:<span id="playerscoredisplay">0</span>
+        </div>
+        <div id="score">
+            computerscore:<span id="computerscoredisplay">0</span>
+        </div>
+        <script>
+        const choices=["rock","paper","scissor"];
+        const playerdisplay=document.getElementById("playerdisplay");
+        const compyterdisplay=document.getElementById("computerdisplay");
+        const resultdisplay=document.getElementById("resultdisplay");
+        const playerscoredisplay=document.getElementById("playerscoredisplay");;
+        const computerscoredisplay=document.getElementById("computerscoredisplay");
+        let playerscore=0;
+        let computerscore=0;
+        function playgame(playerchoice){
+            const computerchoice=choices[Math.floor(Math.random()*3)];
+            let result="";
+            if(playerchoice===computerchoice){
+                result="It's a Tie";
+
+            }
+            else{
+                switch(playerchoice){
+                    case "rock":
+                        result=(computerchoice==="scissor") ? "YOU WIN!" : "YOU LOOSE";
+                        break;
+                    case "paper":
+                        result=(computerchoice==="rock") ? "YOU WIN!" : "YOU LOOSE";
+                        break;
+                    case "scissor":
+                        result=(computerchoice==="paper") ? "YOU WIN!" : "YOU LOOSE";
+                        break;
+                }
+            }
+            playerdisplay.textContent=`Player:${playerchoice}`;
+            compyterdisplay.textContent=`Computer:${computerchoice}`;
+            resultdisplay.textContent=result;
+            resultdisplay.classList.remove("greentext","redtext");
+            switch(result){
+                case "YOU WIN!":
+                    resultdisplay.classList.add("greentext");
+                    playerscore++;
+                    playerscoredisplay.textContent=playerscore;
+                    break;
+                case "YOU LOOSE":
+                    resultdisplay.classList.add("redtext");
+                    computerscore++;
+                    computerscoredisplay.textContent=computerscore;
+
+            }
+
+
+                        
+            
+        }
+
+
+        </script>
+    
+    
+</body>
+</html>   
